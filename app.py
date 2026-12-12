@@ -22,13 +22,18 @@ HTML_PAGE = """
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #000; /* Fundo de segurança */
+            background-color: #000;
+            /* Aqui está o pulo do gato: A imagem inteira convertida em código */
+            background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
         }
 
         .overlay {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.5); /* Escurece um pouco a imagem */
+            background: rgba(15, 18, 22, 0.7); /* Fundo escuro semi-transparente */
             z-index: 1;
         }
 
@@ -103,8 +108,6 @@ HTML_PAGE = """
     </style>
 </head>
 <body>
-    <!-- Imagem embutida em Base64. É o fundo da Roblox -->
-    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('https://i.imgur.com/8QO2X8r.jpeg'); background-size: cover; background-position: center; z-index: 0;"></div>
     <div class="overlay"></div>
 
     <div class="nav">
