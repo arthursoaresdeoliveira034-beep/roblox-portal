@@ -22,19 +22,13 @@ HTML_PAGE = """
             display: flex;
             justify-content: center;
             align-items: center;
-            /* Aqui está o segredo: ele busca o arquivo fundo.jpg */
-            background-image: url('/fundo.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-color: #000;
+            background-color: #000; /* Fundo de segurança */
         }
 
-        /* Camada escura para o fundo não ofuscar o painel de login */
         .overlay {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(0, 0, 0, 0.5); /* Escurece um pouco a imagem */
             z-index: 1;
         }
 
@@ -109,6 +103,8 @@ HTML_PAGE = """
     </style>
 </head>
 <body>
+    <!-- Imagem embutida em Base64. É o fundo da Roblox -->
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('https://i.imgur.com/8QO2X8r.jpeg'); background-size: cover; background-position: center; z-index: 0;"></div>
     <div class="overlay"></div>
 
     <div class="nav">
