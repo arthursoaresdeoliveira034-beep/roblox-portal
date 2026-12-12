@@ -22,19 +22,13 @@ HTML_PAGE = """
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #000;
-            /* Aqui está o pulo do gato: A imagem inteira convertida em código */
-            background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-        }
-
-        .overlay {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(15, 18, 22, 0.7); /* Fundo escuro semi-transparente */
-            z-index: 1;
+            /* Fundo escuro com a textura de quadrados geométricos */
+            background-color: #111;
+            background-image: 
+                linear-gradient(45deg, #1a1a1a 25%, transparent 25%, transparent 75%, #1a1a1a 75%, #1a1a1a),
+                linear-gradient(45deg, #1a1a1a 25%, transparent 25%, transparent 75%, #1a1a1a 75%, #1a1a1a);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
         }
 
         .nav {
@@ -108,8 +102,6 @@ HTML_PAGE = """
     </style>
 </head>
 <body>
-    <div class="overlay"></div>
-
     <div class="nav">
         <a href="#" class="nav-logo">ROBLOX</a>
         <div class="nav-item">Gráficos</div>
