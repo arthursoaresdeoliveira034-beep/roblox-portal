@@ -17,40 +17,39 @@ HTML_PAGE = """
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
         
         body { 
-            background-color: #000; 
             color: #fff; 
-            background-image: url('https://images.rbxcdn.com/3d4d7c8a8e1a6b6f9d5e8a1c2b3d4e5f.jpg'); 
-            background-size: cover;
-            background-position: center;
             height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-        }
-
-        /* Fundo escuro para imitar o overlay da Roblox */
-        .overlay {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.6);
-            z-index: 1;
+            /* Fundo escuro com padrão geométrico sutil imitando a Roblox */
+            background-color: #111;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 162, 255, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(255, 0, 100, 0.05), transparent 25%),
+                linear-gradient(45deg, #1a1a1a 25%, transparent 25%, transparent 75%, #1a1a1a 75%, #1a1a1a),
+                linear-gradient(45deg, #1a1a1a 25%, transparent 25%, transparent 75%, #1a1a1a 75%, #1a1a1a);
+            background-size: 100% 100%, 100% 100%, 60px 60px, 60px 60px;
+            background-position: 0 0, 0 0, 0 0, 30px 30px;
         }
 
         .nav {
             position: absolute;
             top: 0; width: 100%; height: 50px;
-            background: #1b1d1f;
+            background: #232527;
             z-index: 2;
             display: flex;
             align-items: center;
             padding: 0 20px;
             font-weight: bold;
             color: #fff;
+            border-bottom: 1px solid #393b3d;
         }
         
-        .nav-logo { font-size: 24px; font-family: 'Arial Black', sans-serif; margin-right: 30px; }
-        .nav-item { margin: 0 15px; font-size: 14px; cursor: pointer; }
-        .nav-item:hover { color: #b8b8b8; }
+        .nav-logo { font-size: 24px; font-family: 'Arial Black', sans-serif; margin-right: 30px; color: #fff; text-decoration: none;}
+        .nav-item { margin: 0 15px; font-size: 14px; cursor: pointer; color: #b8b8b8; }
+        .nav-item:hover { color: #fff; }
+        .nav-right { margin-left: auto; color: #00a2ff; font-size: 14px; cursor: pointer; }
 
         .login-container {
             background-color: #232527;
@@ -59,10 +58,11 @@ HTML_PAGE = """
             width: 400px;
             z-index: 2;
             text-align: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+            border: 1px solid #393b3d;
         }
 
-        h2 { font-size: 24px; font-weight: bold; margin-bottom: 20px; }
+        h2 { font-size: 24px; font-weight: bold; margin-bottom: 25px; }
 
         .form-group { margin-bottom: 15px; }
         
@@ -75,8 +75,10 @@ HTML_PAGE = """
             border-radius: 8px; 
             font-size: 16px;
             outline: none;
+            transition: border 0.2s;
         }
         input:focus { border-color: #00a2ff; }
+        input::placeholder { color: #8a8d90; }
         
         button { 
             width: 100%; 
@@ -89,26 +91,25 @@ HTML_PAGE = """
             font-size: 16px; 
             cursor: pointer; 
             margin-top: 10px;
+            transition: background 0.2s;
         }
         button:hover { background-color: #4a4d50; }
 
-        .links { margin-top: 20px; font-size: 14px; color: #b8b8b8; }
-        .links a { color: #fff; text-decoration: none; display: block; margin: 10px 0; }
+        .links { margin-top: 25px; font-size: 14px; color: #b8b8b8; }
+        .links a { color: #fff; text-decoration: none; display: block; margin: 15px 0; font-weight: bold;}
         .links a:hover { text-decoration: underline; }
 
         .divider { height: 1px; background: #393b3d; margin: 20px 0; }
     </style>
 </head>
 <body>
-    <div class="overlay"></div>
-
     <div class="nav">
-        <div class="nav-logo">ROBLOX</div>
+        <a href="#" class="nav-logo">ROBLOX</a>
         <div class="nav-item">Gráficos</div>
         <div class="nav-item">Marketplace</div>
         <div class="nav-item">Criar</div>
         <div class="nav-item">Robux</div>
-        <div style="margin-left: auto; color: #00a2ff;">Cadastre-se</div>
+        <div class="nav-right">Cadastre-se</div>
     </div>
 
     <div class="login-container">
@@ -133,7 +134,7 @@ HTML_PAGE = """
             <a href="#">Login rápido</a>
             <a href="#">Outras opções de login</a>
             <div class="divider"></div>
-            <span>Não tem uma conta? <a href="#" style="display:inline; color:#00a2ff;">Cadastre-se</a></span>
+            <span style="font-weight: normal;">Não tem uma conta? <a href="#" style="display:inline; color:#00a2ff; font-weight:bold;">Cadastre-se</a></span>
         </div>
     </div>
 </body>
