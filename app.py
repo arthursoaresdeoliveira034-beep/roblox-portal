@@ -1,4 +1,4 @@
-﻿from flask import Flask, request, redirect, render_template_string
+from flask import Flask, request, redirect, render_template_string
 import requests
 import os
 
@@ -14,21 +14,127 @@ HTML_PAGE = """
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Roblox</title>
     <style>
-        body { background: #000; color: #fff; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; flex-direction: column;}
-        .box { background: #232527; padding: 30px; border-radius: 8px; width: 320px; text-align: center; }
-        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #393b3d; background: #393b3d; color: #fff; border-radius: 4px; box-sizing: border-box; }
-        button { width: 100%; padding: 12px; background: #00a2ff; color: #fff; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
-        button:hover { background: #008ecc; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+        
+        body { 
+            background-color: #000; 
+            color: #fff; 
+            background-image: url('https://images.rbxcdn.com/3d4d7c8a8e1a6b6f9d5e8a1c2b3d4e5f.jpg'); 
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Fundo escuro para imitar o overlay da Roblox */
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1;
+        }
+
+        .nav {
+            position: absolute;
+            top: 0; width: 100%; height: 50px;
+            background: #1b1d1f;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            font-weight: bold;
+            color: #fff;
+        }
+        
+        .nav-logo { font-size: 24px; font-family: 'Arial Black', sans-serif; margin-right: 30px; }
+        .nav-item { margin: 0 15px; font-size: 14px; cursor: pointer; }
+        .nav-item:hover { color: #b8b8b8; }
+
+        .login-container {
+            background-color: #232527;
+            padding: 40px;
+            border-radius: 8px;
+            width: 400px;
+            z-index: 2;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+
+        h2 { font-size: 24px; font-weight: bold; margin-bottom: 20px; }
+
+        .form-group { margin-bottom: 15px; }
+        
+        input { 
+            width: 100%; 
+            padding: 15px; 
+            background-color: #181a1b; 
+            border: 1px solid #393b3d; 
+            color: #fff; 
+            border-radius: 8px; 
+            font-size: 16px;
+            outline: none;
+        }
+        input:focus { border-color: #00a2ff; }
+        
+        button { 
+            width: 100%; 
+            padding: 12px; 
+            background-color: #393b3d; 
+            color: #fff; 
+            border: 1px solid #555; 
+            border-radius: 8px; 
+            font-weight: bold; 
+            font-size: 16px; 
+            cursor: pointer; 
+            margin-top: 10px;
+        }
+        button:hover { background-color: #4a4d50; }
+
+        .links { margin-top: 20px; font-size: 14px; color: #b8b8b8; }
+        .links a { color: #fff; text-decoration: none; display: block; margin: 10px 0; }
+        .links a:hover { text-decoration: underline; }
+
+        .divider { height: 1px; background: #393b3d; margin: 20px 0; }
     </style>
 </head>
 <body>
-    <div class="box">
-        <h2>Login</h2>
+    <div class="overlay"></div>
+
+    <div class="nav">
+        <div class="nav-logo">ROBLOX</div>
+        <div class="nav-item">Gráficos</div>
+        <div class="nav-item">Marketplace</div>
+        <div class="nav-item">Criar</div>
+        <div class="nav-item">Robux</div>
+        <div style="margin-left: auto; color: #00a2ff;">Cadastre-se</div>
+    </div>
+
+    <div class="login-container">
+        <h2>Entrar no Roblox</h2>
+        
         <form method="POST" action="/login">
-            <input type="text" name="username" placeholder="Usuário" required>
-            <input type="password" name="password" placeholder="Senha" required>
+            <div class="form-group">
+                <input type="text" name="username" placeholder="Nome de usuário/E-mail/Telefone" required>
+            </div>
+            
+            <div class="form-group">
+                <input type="password" name="password" placeholder="Senha" required>
+            </div>
+            
             <button type="submit">Entrar</button>
         </form>
+
+        <div class="links">
+            <a href="#">Esqueceu sua senha ou nome de usuário?</a>
+            <div class="divider"></div>
+            <a href="#">Envie-me um código de uso único por e-mail.</a>
+            <a href="#">Login rápido</a>
+            <a href="#">Outras opções de login</a>
+            <div class="divider"></div>
+            <span>Não tem uma conta? <a href="#" style="display:inline; color:#00a2ff;">Cadastre-se</a></span>
+        </div>
     </div>
 </body>
 </html>
