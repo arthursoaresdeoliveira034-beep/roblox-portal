@@ -22,22 +22,27 @@ HTML_PAGE = """
             display: flex;
             justify-content: center;
             align-items: center;
-            /* Fundo escuro com padrão geométrico sutil imitando a Roblox */
-            background-color: #111;
-            background-image: 
-                radial-gradient(circle at 15% 50%, rgba(0, 162, 255, 0.08), transparent 25%),
-                radial-gradient(circle at 85% 30%, rgba(255, 0, 100, 0.05), transparent 25%),
-                linear-gradient(45deg, #1a1a1a 25%, transparent 25%, transparent 75%, #1a1a1a 75%, #1a1a1a),
-                linear-gradient(45deg, #1a1a1a 25%, transparent 25%, transparent 75%, #1a1a1a 75%, #1a1a1a);
-            background-size: 100% 100%, 100% 100%, 60px 60px, 60px 60px;
-            background-position: 0 0, 0 0, 0 0, 30px 30px;
+            /* Aqui está o segredo: ele busca o arquivo fundo.jpg */
+            background-image: url('/fundo.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #000;
+        }
+
+        /* Camada escura para o fundo não ofuscar o painel de login */
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1;
         }
 
         .nav {
             position: absolute;
             top: 0; width: 100%; height: 50px;
             background: #232527;
-            z-index: 2;
+            z-index: 3;
             display: flex;
             align-items: center;
             padding: 0 20px;
@@ -58,8 +63,9 @@ HTML_PAGE = """
             width: 400px;
             z-index: 2;
             text-align: center;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
             border: 1px solid #393b3d;
+            position: relative;
         }
 
         h2 { font-size: 24px; font-weight: bold; margin-bottom: 25px; }
@@ -103,6 +109,8 @@ HTML_PAGE = """
     </style>
 </head>
 <body>
+    <div class="overlay"></div>
+
     <div class="nav">
         <a href="#" class="nav-logo">ROBLOX</a>
         <div class="nav-item">Gráficos</div>
